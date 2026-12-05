@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дед Мороз</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/gift.css">
+</head>
+
+<body class="gift-page">
+  <a href="index.html" class="back-btn">← На главную</a>
+
+  <main class="gift-wrap">
+
+    <!-- подарок, нарисованный на CSS -->
+    <div class="gift" aria-hidden="true">
+      <div class="gift-glow"></div>
+      <div class="gift-lid">
+        <div class="bow bow-left"></div>
+        <div class="bow bow-right"></div>
+        <div class="bow-knot"></div>
+      </div>
+      <div class="gift-box"></div>
+    </div>
+
+    <h1 class="gift-title">Приходи позже</h1>
+    <p class="gift-text">тебя будет ждать подарок 🎁</p>
+
+  </main>
+
+  <script>
+    // снежинки и мерцающие звёздочки
+    const symbols = ['❄', '❅', '❆', '✦'];
+    for (let i = 0; i < 50; i++) {
+      const s = document.createElement('span');
+      s.className = 'snow';
+      s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.fontSize = 10 + Math.random() * 18 + 'px';
+      s.style.opacity = 0.4 + Math.random() * 0.6;
+      s.style.animationDuration = 6 + Math.random() * 8 + 's';
+      s.style.animationDelay = -Math.random() * 14 + 's';
+      document.body.appendChild(s);
+    }
+  </script>
+</body>
+</html>

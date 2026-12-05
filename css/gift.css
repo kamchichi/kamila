@@ -1,0 +1,159 @@
+/* ---------- Шрифты ---------- */
+@font-face {
+  font-family: 'Title';
+  src: url('/fonts/Atziluth-Script.ttf') format('opentype');
+}
+@font-face {
+  font-family: 'Text';
+  src: url('../fonts/Cintura-Regular.otf') format('opentype');
+}
+
+/* ---------- Фон: зимняя ночь ---------- */
+body.gift-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px 40px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 200, 120, 0.25) 0%, transparent 45%),
+    linear-gradient(180deg, #0b1a3a 0%, #1d3b6e 60%, #3a5f9a 100%);
+  color: #fff;
+}
+
+.gift-wrap {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  animation: appear 1s ease both;
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Подарок ---------- */
+.gift {
+  position: relative;
+  width: 180px;
+  height: 190px;
+  margin: 0 auto 40px;
+  animation: wiggle 2.8s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+@keyframes wiggle {
+  0%, 60%, 100% { transform: rotate(0); }
+  65% { transform: rotate(-5deg); }
+  72% { transform: rotate(5deg); }
+  79% { transform: rotate(-3deg); }
+  86% { transform: rotate(2deg); }
+}
+
+/* тёплое свечение за коробкой */
+.gift-glow {
+  position: absolute;
+  inset: -40px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 210, 120, 0.55) 0%, transparent 65%);
+  animation: pulse 2.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; transform: scale(0.95); }
+  50%      { opacity: 1;   transform: scale(1.05); }
+}
+
+/* коробка */
+.gift-box {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 160px;
+  height: 120px;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 68px, #f5c542 68px, #f5c542 92px, transparent 92px),
+    linear-gradient(135deg, #d8232a 0%, #a90707 100%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* крышка (подпрыгивает, будто хочет открыться) */
+.gift-lid {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 180px;
+  height: 36px;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 78px, #f5c542 78px, #f5c542 102px, transparent 102px),
+    linear-gradient(135deg, #e8343a 0%, #b80d0d 100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+  animation: lid 2.8s ease-in-out infinite;
+}
+@keyframes lid {
+  0%, 60%, 100% { transform: translateY(0); }
+  68% { transform: translateY(-14px) rotate(-3deg); }
+  78% { transform: translateY(0); }
+}
+
+/* бант */
+.bow {
+  position: absolute;
+  bottom: 30px;
+  width: 50px;
+  height: 40px;
+  border: 10px solid #f5c542;
+  border-radius: 50% 50% 0 50%;
+}
+.bow-left  { left: 40px;  transform: rotate(-20deg); }
+.bow-right { right: 40px; transform: scaleX(-1) rotate(-20deg); }
+.bow-knot {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  width: 26px;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  background: #e0ac1f;
+}
+
+/* ---------- Текст ---------- */
+.gift-title {
+  margin: 0 0 14px;
+  font-family: "Title", cursive;
+  font-size: 4.5rem;
+  line-height: 1.1;
+  color: #ffd27a;
+  text-shadow: 0 0 10px rgba(255, 200, 100, 0.7), 0 4px 0 #a90707;
+}
+.gift-text {
+  font-family: "Text", sans-serif;
+  font-size: 1.8rem;
+  color: #fdf3e1;
+  letter-spacing: 1px;
+}
+
+/* ---------- Снег ---------- */
+.snow {
+  position: fixed;
+  top: -30px;
+  z-index: 1;
+  color: #fff;
+  pointer-events: none;
+  user-select: none;
+  animation: snowfall linear infinite;
+}
+@keyframes snowfall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* ---------- Узкие экраны ---------- */
+@media (max-width: 600px) {
+  .gift-title { font-size: 3rem; }
+  .gift-text  { font-size: 1.3rem; }
+}

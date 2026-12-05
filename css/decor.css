@@ -1,0 +1,203 @@
+/* ---------- Шрифты ---------- */
+@font-face {
+  font-family: 'Title';
+  src: url('/fonts/Pie.otf') format('opentype');
+  font-weight: normal;
+}
+@font-face {
+  font-family: 'Text';
+  src: url('/fonts/Cintura-Regular.otf') format('truetype');
+  font-weight: normal;
+}
+@font-face {
+  font-family: 'Body';
+  src: url('/fonts/Atziluth-Script.ttf') format('truetype');
+  font-weight: normal;
+}
+
+/* ---------- Фон страницы ---------- */
+body.journal {
+  min-height: 100vh;
+  padding: 90px 20px 60px;
+  background: hsl(24, 92%, 39%);
+  font-family: "Body", "Segoe UI", sans-serif;
+  color: #2b2b2b;
+}
+
+/* ---------- Лист ---------- */
+.paper {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 50px 50px 60px;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* ---------- Блок с падающими звёздами ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;          /* звёзды не вылезают за блок */
+  margin: -50px -50px 0;     /* растягиваем до краёв белого листа */
+  padding: 80px 50px 20px;   /* возвращаем отступы для текста */
+}
+
+.page-title {
+  position: relative;
+  z-index: 2;                /* текст поверх звёзд */
+  margin: 0;
+}
+
+.fall-star {
+  position: absolute;
+  top: -60px;
+  z-index: 1;                /* звёзды за текстом */
+  background: url('../stars1.png') center / contain no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  0%   { transform: translateY(0) rotate(0deg);      opacity: 0; }
+  10%  { opacity: 0.9; }
+  100% { transform: translateY(var(--distance, 400px)) rotate(var(--spin, 180deg)); opacity: 0; }
+}
+
+/* ---------- Заголовок страницы ---------- */
+.page-title {
+  margin-bottom: 20px;            /* добавляет место для картинки сверху и снизу */
+  font-family: "Title";
+  font-size: 4rem;
+  line-height: 1.1;
+  text-align: center;
+  color: #a90707;
+  letter-spacing: 1px;
+}
+
+
+.divider {
+  margin: 20px auto 80px;
+  text-align: center;
+  font-size: 1.3rem;
+  letter-spacing: 13px;
+  color: #a90707;
+}
+
+/* ---------- Блок одного фильма ---------- */
+.movie {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 87px;
+}
+.movie.reverse { flex-direction: row-reverse; }
+
+/* ---------- Большие постеры ---------- */
+.poster {
+  position: relative;
+  flex: 0 0 340px;
+}
+.poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tilt-left  { transform: rotate(-4deg); }
+.tilt-right { transform: rotate(4deg); }
+
+
+/* ---------- Текст ---------- */
+.movie-text {
+  flex: 1;
+  text-align: center;
+}
+
+.text {
+  text-align: center;
+}
+.text p {
+  font-family: "Text", sans-serif;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+.text p.orange {
+  color: #de6a04;
+  font-size: 2rem;
+}
+.text p.small {
+  font-size: 2rem;
+}
+
+/* ---------- Листочек с инструкцией ---------- */
+.note {
+  position: relative;
+  max-width: 520px;
+  margin: 60px auto;
+  padding: 40px 36px 30px 60px;
+  background-color: #fffdf4;
+  /* линейки как в тетради */
+  background-image:
+    linear-gradient(90deg, transparent 44px, #f3a0a0 44px, #f3a0a0 46px, transparent 46px),
+    repeating-linear-gradient(transparent 0 35px, #cfe0f0 35px 36px);
+  background-position: 0 0, 0 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  transform: rotate(-1.5deg);
+  font-family: "Text", sans-serif;
+  font-size: 1.5rem;
+  line-height: 36px;          /* совпадает с шагом линеек */
+  color: #2b2b2b;
+}
+/* скотч сверху */
+.note::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 120px;
+  height: 30px;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(110, 167, 163, 0.35);
+}
+.note-title {
+  margin: 0 0 10px;
+  font-size: 1.8rem;
+  line-height: 36px;
+  color: #ca0606;
+}
+.note ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+/* ---------- Картинка-разделитель ---------- */
+.img-divider {
+  display: block;
+  width: 140px;              /* размер свечей — меняйте тут */
+  max-width: 100%;
+  margin: 100px auto;
+}
+.title {
+  margin-bottom: 14px;
+  font-family: "Body", cursive;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+.title.orange   { color: #852d01; }
+.title.red    { color: #130100; }
+.title.purple { color: #900992; }
+.title.blue   { color: #093492; }
+
+/* ---------- Узкие экраны ---------- */
+@media (max-width: 760px) {
+  .paper { padding: 40px 20px 50px; }
+  .hero  { margin: -40px -20px 0; padding: 70px 20px 20px; }
+  .note  { padding: 34px 20px 24px 54px; font-size: 1.2rem; }
+  .page-title { font-size: 4rem; }
+  .movie, .movie.reverse { flex-direction: column; }
+  .poster { flex-basis: auto; width: 100%; max-width: 320px; }
+}

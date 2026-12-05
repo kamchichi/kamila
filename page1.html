@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Что посмотреть</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/decor.css">
+</head>
+
+<body class="journal">
+  <a href="index.html" class="back-btn">← На главную</a>
+
+  <main class="paper">
+
+    <div class="hero" id="hero">
+      <h1 class="page-title">встречаем новый год правильно!</h1>
+    </div>
+
+
+    <!-- ===== outfits ===== -->
+    <section class="poster">
+      <div class="text">
+        <p>🔥 2027 год - год красной огненной козы, поэтому аутфиты должны быть 🔥</p>
+        <img src="dresses.png" alt="outfits">
+        <p class="orange">Никаких синих и зеленых нарядов, только красный, оранжевый и золотой.<br>И не забываем про блестки ✨</p>
+      </div>
+    </section>
+
+    <!-- ===== разделитель ===== -->
+    <img src="candles.png" alt="" class="img-divider">
+
+    <!-- ===== interior ===== -->
+    <section class="poster">
+      <div class="text">
+        <p>🪅 Украшаем наши норки 🪅</p>
+        <img src="interior.png" alt="interior">
+        <p class="orange small">В этом сезоне в тренде простые украшения, поэтому давай вспомним детство и сделаем декор из бумаги!<br>Давай попробуем вместе сделать вот такие звездочки ⋆</p>
+      </div>
+    </section>
+
+    <!-- ===== инструкция на листочке ===== -->
+    <div class="note">
+      <h2 class="note-title">Как сделать звездочку</h2>
+      <ol>
+        <li> Вырезаем шаблоны и делаем надрезы на месте полос </li>
+        <li> Соединяем шаблоны 1 и 2</li>
+        <li> Складываем пополам 3 и 4</li>
+        <li> Вставляем 3 и 4 по обе стороны в получившуюся звезду</li>
+      </ol>
+    </div>
+
+    <!-- ===== картинка со звездочками ===== -->
+    <section class="poster">
+      <img src="stars.jpg" alt="звездочки из бумаги">
+    </section>
+
+
+    </main>
+
+  <script>
+    window.addEventListener('load', () => {
+      const hero = document.getElementById('hero');
+      const COUNT = 45;
+
+      for (let i = 0; i < COUNT; i++) {
+        const s = document.createElement('span');
+        s.className = 'fall-star';
+
+        const size = 14 + Math.random() * 60;
+        s.style.width = s.style.height = size + 'px';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.animationDuration = 4 + Math.random() * 6 + 's';
+        s.style.animationDelay = -Math.random() * 10 + 's';
+        s.style.setProperty('--spin', (Math.random() * 360 - 180) + 'deg');
+        s.style.setProperty('--distance', hero.offsetHeight + 50 + 'px');
+
+        hero.appendChild(s);
+      }
+    });
+  </script>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

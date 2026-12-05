@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новогодняя открытка</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home">
+
+  <div class="card" id="card">
+    <img src="background.JPG" alt="Новогодняя открытка" class="card-img">
+
+    <a href="page1.html" class="hotspot spot1" title="Праздник приходит" aria-label="Страница 1"></a>
+    <a href="page2.html" class="hotspot spot2" title="Где моё новогоднее настроение?" aria-label="Страница 2"></a>
+    <a href="page3.html" class="hotspot spot3" title="Дед Мороз" aria-label="Страница 3"></a>
+    <a href="page4.html" class="hotspot spot4" title="Волшебного месяца" aria-label="Страница 4"></a>
+    <a href="page5.html" class="hotspot spot5" title="Сезон мандаринов открыт" aria-label="Страница 5"></a>
+
+    <div class="debug-box" id="debugBox">Режим калибровки: кликните по картинке</div>
+  </div>
+
+  <!-- ===== иконка письма сбоку ===== -->
+  <button class="letter-btn" id="letterBtn" aria-label="Открыть письмо">
+    <svg viewBox="0 0 64 48" width="64" height="48" aria-hidden="true">
+      <rect x="2" y="2" width="60" height="44" rx="5" fill="#fffaf0" stroke="#a90707" stroke-width="3"/>
+      <path d="M4 6 L32 28 L60 6" fill="none" stroke="#a90707" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="32" cy="28" r="7" fill="#d8232a"/>
+    </svg>
+  </button>
+
+  <!-- ===== само письмо ===== -->
+  <div class="letter-overlay" id="letterOverlay">
+    <div class="letter-box">
+      <button class="letter-close" id="letterClose" aria-label="Закрыть">×</button>
+      <img src="letter.jpeg" alt="Письмо">
+    </div>
+  </div>
+
+  <script>
+    const letterBtn = document.getElementById('letterBtn');
+    const overlay = document.getElementById('letterOverlay');
+
+    // иконка появляется через секунду после захода на страницу
+    setTimeout(() => letterBtn.classList.add('show'), 1000);
+
+    letterBtn.addEventListener('click', () => overlay.classList.add('open'));
+
+    // закрыть: крестик, клик по тёмному фону или клавиша Esc
+    document.getElementById('letterClose').addEventListener('click', () => overlay.classList.remove('open'));
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') overlay.classList.remove('open');
+    });
+  </script>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

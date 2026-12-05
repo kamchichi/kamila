@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сезон мандаринов открыт</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/recipes.css">
+</head>
+
+<body class="recipes-page">
+  <a href="index.html" class="back-btn">← На главную</a>
+
+  <main class="book" id="book">
+
+    <!-- ===== вступление ===== -->
+    <header class="book-head">
+      <h1 class="book-title">Главный гость праздника - вкусная еда</h1>
+      <p class="book-lead">вкусно кушать нужно не только 31 декабря,<br>но и весь месяц!</p>
+    </header>
+
+    <figure class="photo">
+      <span class="tape tape-top"></span>
+      <img src="food.png" alt="праздничная еда">
+    </figure>
+
+
+    <div class="hearts">♥ ♥ ♥ ♥ ♥</div>
+
+    <!-- ===== рецепт ===== -->
+    <h2 class="recipe-title">фруктовый чай с мёдом</h2>
+
+    <div class="recipe-top">
+
+      <!-- карточка с ингредиентами -->
+      <div class="ingredients">
+        <span class="clip" aria-hidden="true"></span>
+        <span class="tape tape-corner"></span>
+        <h3 class="card-title">ингредиенты</h3>
+        <ul>
+          <li><b>1 л</b> воды</li>
+          <li><b>2 ч. л.</b> чёрного чая</li>
+          <li><b>1</b> апельсин</li>
+          <li><b>1</b> яблоко</li>
+          <li><b>½</b> лимона</li>
+          <li><b>2</b> палочки корицы</li>
+          <li><b>3</b> бутона гвоздики</li>
+          <li><b>2 см</b> имбиря</li>
+          <li><b>2–3 ст. л.</b> мёда</li>
+        </ul>
+      </div>
+
+      <!-- маленькая заметка и облачко -->
+      <div class="side">
+        <div class="sticky">
+          <p>⏱ 15 минут</p>
+          <p>☕ 4 кружки</p>
+          <p>♡ настроение: уютное</p>
+        </div>
+        <div class="yum">ммм!</div>
+      </div>
+
+    </div>
+
+    <!-- шаги приготовления -->
+    <div class="label">приготовление</div>
+
+    <div class="steps">
+      <span class="tape tape-right"></span>
+      <ul>
+        <li><label><input type="checkbox"><span>Вскипяти воду и дай ей постоять 2–3 минуты</span></label></li>
+        <li><label><input type="checkbox"><span>Нарежь апельсин, яблоко и лимон дольками</span></label></li>
+        <li><label><input type="checkbox"><span>Положи в чайник чай, корицу, гвоздику и имбирь</span></label></li>
+        <li><label><input type="checkbox"><span>Залей горячей водой и добавь фрукты</span></label></li>
+        <li><label><input type="checkbox"><span>Накрой крышкой и дай настояться 7–10 минут</span></label></li>
+        <li><label><input type="checkbox"><span>Процеди и добавь мёд, когда чай немного остынет</span></label></li>
+        <li><label><input type="checkbox"><span>Укутайся в плед и наслаждайся!</span></label></li>
+      </ul>
+    </div>
+
+    <!-- ===== завершение ===== -->
+    <section class="outro">
+      <div class="hearts">♥ ♥ ♥ ♥ ♥</div>
+      <h2 class="outro-title">жди больше рецептов</h2>
+      <p class="outro-text">и давай делиться своими кулинарными искусствами!</p>
+    </section>
+
+  </main>
+
+  <script>
+    // маленькие картинки food1–3 в случайных местах по краям листа
+    window.addEventListener('load', () => {
+      const book = document.getElementById('book');
+      const pics = ['food1.jpg', 'food2.jpg', 'food3.jpg'];
+      const h = book.offsetHeight;
+
+      pics.forEach((src, i) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = '';
+        img.className = 'sticker';
+
+        // по очереди слева / справа, каждая в своей трети высоты листа
+        book.appendChild(img);
+        const size = img.offsetWidth;
+
+        // за полями листа: большая часть картинки снаружи, на коричневом фоне
+        const leftSide = i % 2 === 0;
+        const shift = -(size * 0.7 + Math.random() * 20) + 'px';
+        if (leftSide) img.style.left = shift;
+        else img.style.right = shift;
+
+        const y = (h / 3) * i + 80 + Math.random() * (h / 3 - size - 160);      // в px
+        img.style.top = y + 'px';
+        img.style.setProperty('--tilt', (Math.random() * 24 - 12) + 'deg');
+      });
+    });
+  </script>
+</body>
+</html>
